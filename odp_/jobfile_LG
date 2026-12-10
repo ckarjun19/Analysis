@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N ODPtest
+#PBS -q cpu-q
+#PBS -l nodes=1:ppn=30
+#PBS -l mem=130gb
+
+
+cd $PBS_O_WORKDIR
+
+exec 1> job_log.out
+exec 2> job_log.error
+
+source activate
+conda activate /pfs/home/siddharth/miniconda3/envs/odp
+
+snakemake -r -p --snakefile /pfs/home/siddharth/odp_DB_HOME/scripts/odp_nway_rbh --cores 20
+
+snakemake -r -p --snakefile /pfs/home/siddharth/odp_DB_HOME/scripts/odp_rbh_to_alignments --cores 20
